@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chris — Cooling Towers & AI Tools</title>
+<meta name="description" content="Chris works with cooling towers and is learning to build AI tools.">
+<style>
+  :root {
+    --bg: #0b1c2c;
+    --bg2: #12304a;
+    --card: #ffffff0d;
+    --text: #e8f1f8;
+    --muted: #9db4c8;
+    --accent: #4fd1e8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(160deg, var(--bg), var(--bg2));
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .bg svg { position: absolute; right: 0; bottom: 0; width: min(900px, 100%); height: auto; }
+  .steam { animation: drift 14s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translate(0, 8px); } to { transform: translate(14px, -14px); } }
+  @media (prefers-reduced-motion: reduce) { .steam { animation: none; } }
+  .wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 96px 0 56px; }
+  .tag {
+    display: inline-block; font-size: .85rem; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 16px;
+  }
+  h1 { font-size: clamp(2.4rem, 7vw, 3.8rem); line-height: 1.1; margin-bottom: 20px; }
+  h1 span { color: var(--accent); }
+  .lead { font-size: 1.2rem; color: var(--muted); max-width: 560px; }
+  .avatar {
+    width: 140px; height: 140px; border-radius: 50%; overflow: hidden;
+    border: 3px solid var(--accent); margin-bottom: 28px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg2);
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .avatar span { display: none; font-size: 3.5rem; font-weight: 700; color: var(--accent); }
+  .avatar.fallback span { display: block; }
+  section { padding: 32px 0; }
+  h2 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 20px; }
+  .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid #ffffff1a; border-radius: 14px; padding: 24px;
+  }
+  .card h3 { margin-bottom: 8px; font-size: 1.15rem; }
+  .card p { color: var(--muted); }
+  ul.list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  ul.list li {
+    background: var(--card); border: 1px solid #ffffff1a; border-radius: 999px;
+    padding: 6px 16px; font-size: .95rem;
+  }
+  .contact a {
+    display: inline-block; background: var(--accent); color: var(--bg);
+    padding: 12px 24px; border-radius: 10px; font-weight: 600; text-decoration: none;
+  }
+  .contact a:hover { filter: brightness(1.1); }
+  footer { padding: 48px 0; color: var(--muted); font-size: .9rem; }
+
+  /* Phone layout */
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    header { padding: 48px 0 32px; text-align: center; }
+    .avatar { width: 120px; height: 120px; margin: 0 auto 24px; }
+    h1 { font-size: 2.2rem; }
+    h1 br { display: none; }
+    .lead { font-size: 1.05rem; margin: 0 auto; }
+    section { padding: 24px 0; }
+    .card { padding: 20px; }
+    ul.list { justify-content: center; }
+    section h2 { text-align: center; }
+    .contact { text-align: center; }
+    .contact a { display: block; padding: 16px; font-size: 1.05rem; }
+    footer { text-align: center; padding: 32px 0 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <svg viewBox="0 0 800 500" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="tw" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4fd1e8" stop-opacity=".30"/>
+        <stop offset="1" stop-color="#4fd1e8" stop-opacity=".06"/>
+      </linearGradient>
+      <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+    </defs>
+    <!-- steam -->
+    <g fill="#cfe9f5" filter="url(#blur)" class="steam">
+      <ellipse cx="250" cy="90" rx="70" ry="38" opacity=".18"/>
+      <ellipse cx="290" cy="40" rx="90" ry="40" opacity=".12"/>
+      <ellipse cx="560" cy="150" rx="55" ry="30" opacity=".16"/>
+      <ellipse cx="600" cy="100" rx="75" ry="32" opacity=".10"/>
+    </g>
+    <!-- large tower -->
+    <path d="M110 500 C 170 410, 195 350, 195 310 C 195 270, 175 200, 165 150 L 345 150 C 335 200, 315 270, 315 310 C 315 350, 340 410, 400 500 Z"
+          fill="url(#tw)" stroke="#4fd1e8" stroke-opacity=".35" stroke-width="2"/>
+    <ellipse cx="255" cy="150" rx="90" ry="9" fill="#4fd1e8" fill-opacity=".18" stroke="#4fd1e8" stroke-opacity=".35" stroke-width="2"/>
+    <!-- small tower -->
+    <path d="M470 500 C 515 440, 535 400, 535 375 C 535 350, 520 305, 513 270 L 647 270 C 640 305, 625 350, 625 375 C 625 400, 645 440, 690 500 Z"
+          fill="url(#tw)" stroke="#4fd1e8" stroke-opacity=".35" stroke-width="2"/>
+    <ellipse cx="580" cy="270" rx="67" ry="7" fill="#4fd1e8" fill-opacity=".18" stroke="#4fd1e8" stroke-opacity=".35" stroke-width="2"/>
+  </svg>
+</div>
+<div class="wrap">
+  <header>
+    <div class="avatar" id="avatar">
+      <img src="chris.jpg" alt="Photo of Chris"
+           onerror="this.remove(); document.getElementById('avatar').classList.add('fallback');">
+      <span>C</span>
+    </div>
+    <div class="tag">Hello, I'm Chris</div>
+    <h1>Keeping things <span>cool</span>,<br>building what's <span>next</span>.</h1>
+    <p class="lead">I work with cooling towers by day and I'm learning to build AI tools in my spare time.</p>
+  </header>
+
+  <section>
+    <h2>What I do</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>🌊 Cooling Towers</h3>
+        <p>Hands-on experience with the equipment that keeps industrial and commercial buildings running — operation, upkeep and keeping systems efficient.</p>
+      </div>
+      <div class="card">
+        <h3>🤖 Learning AI Tools</h3>
+        <p>Teaching myself to build practical AI tools, with an eye on solving real problems from the field.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Currently exploring</h2>
+    <ul class="list">
+      <li>Water treatment</li>
+      <li>Maintenance workflows</li>
+      <li>Prompt engineering</li>
+      <li>Automation</li>
+      <li>Simple web apps</li>
+    </ul>
+  </section>
+
+  <section class="contact">
+    <h2>Get in touch</h2>
+    <a href="mailto:you@example.com">Say hello</a>
+  </section>
+
+  <footer>© <span id="y"></span> Chris</footer>
+</div>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
